@@ -1,0 +1,78 @@
+import {
+  Lock,
+  Archive,
+  Boxes,
+  Utensils,
+  Wrench,
+  Factory,
+  Warehouse,
+  GraduationCap,
+  BookOpen,
+  HeartPulse,
+  BedDouble,
+  Building2,
+  Monitor,
+  FlaskConical,
+  Briefcase,
+  Award,
+  Ruler,
+  ShieldCheck,
+  PaintRoller,
+  Layers,
+  HardHat,
+  CalendarClock,
+  Settings,
+  Gem,
+  Truck,
+  PackageCheck,
+  Headphones,
+  Handshake,
+  Target,
+  Eye,
+  Box,
+  type LucideIcon,
+} from 'lucide-react';
+
+const iconMap: Record<string, LucideIcon> = {
+  Lock,
+  Archive,
+  Boxes,
+  Utensils,
+  Wrench,
+  Factory,
+  Warehouse,
+  GraduationCap,
+  BookOpen,
+  HeartPulse,
+  BedDouble,
+  Building2,
+  Monitor,
+  FlaskConical,
+  Briefcase,
+  Award,
+  Ruler,
+  ShieldCheck,
+  PaintRoller,
+  Layers,
+  HardHat,
+  CalendarClock,
+  Settings,
+  Gem,
+  Truck,
+  PackageCheck,
+  Headphones,
+  Handshake,
+  Target,
+  Eye,
+};
+
+export default function DynamicIcon({
+  name,
+  className,
+}: {
+  name: string;
+  className?: string;
+}) {
+  const Icon = iconMap[name] ?? Box;
+  return <Icon className={className} />;
+}
