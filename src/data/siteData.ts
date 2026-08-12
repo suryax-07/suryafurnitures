@@ -243,8 +243,8 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { value: '30+', label: 'Years Experience' },
-  { value: '20+', label: 'Products' },
-  { value: '100+', label: 'Projects Completed' },
-  { value: '10+', label: 'Industrial Clients' },
+  { value: '15', label: 'Years Experience' },
+  { value: '100+', label: 'Products' },
+  { value: '200+', label: 'Projects Completed' },
+  { value: '100+', label: 'Industrial Clients' },
 ];
