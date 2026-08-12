@@ -60,11 +60,11 @@ export default function Navbar() {
                 (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden');
               }}
             />
-            <div className="hidden items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-lg bg-accent-500 text-white font-display font-bold text-lg lg:text-xl shadow-md hidden">
+            <div className="hidden items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-lg bg-accent-500 text-white font-display font-bold text-lg lg:text-xl shadow-md">
               SF
             </div>
-            <div className="hidden sm:block">
-              <span className="block text-white font-display font-bold text-base lg:text-lg leading-tight">
+            <div className="block">
+              <span className="block text-red-500 font-display font-bold text-base lg:text-lg leading-tight">
                 Surya Furnitures
               </span>
               <span className="block text-navy-200 text-[10px] lg:text-xs leading-tight">
