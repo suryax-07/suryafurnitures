@@ -28,7 +28,7 @@ const slides = [
   {
     image: 'https://images.pexels.com/photos/15947586/pexels-photo-15947586.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     title: 'Manufacturing Floor',
-    caption: '30+ years of industrial production excellence',
+    caption: '15+ years of industrial production excellence',
   },
 ];
 
@@ -60,14 +60,14 @@ export default function Hero() {
           <div className="max-w-2xl">
             <div className="eyebrow mb-4 text-accent-400">
               <span className="w-8 h-px bg-accent-400" />
-              30+ Years of Manufacturing Excellence
+              15+ Years of Manufacturing Excellence
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
               Industrial Lockers, Storage Systems & Steel Furniture{' '}
               <span className="text-accent-400">Manufacturer</span>
             </h1>
             <p className="text-base lg:text-lg text-navy-200 leading-relaxed mb-8">
-              Over 30 years of manufacturing excellence delivering industrial lockers, filing cabinets, storage racks, stainless steel products and institutional furniture for industries, schools, colleges, hospitals, warehouses and commercial facilities.
+              Over 15 years of manufacturing excellence delivering industrial lockers, filing cabinets, storage racks, stainless steel products and institutional furniture for industries, schools, colleges, hospitals, warehouses and commercial facilities.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-8">

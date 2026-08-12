@@ -13,8 +13,8 @@ export default function About() {
   return (
     <>
       <SEO
-        title="About Us | Surya Furnitures - 30+ Years Industrial Manufacturer"
-        description="Learn about Surya Furnitures — 30+ years of manufacturing excellence in industrial lockers, storage systems and steel furniture serving industries across India."
+        title="About Us | Surya Furnitures - 15+ Years Industrial Manufacturer"
+        description="Learn about Surya Furnitures — 15+ years of manufacturing excellence in industrial lockers, storage systems and steel furniture serving industries across India."
         path="/about"
       />
       {/* Hero */}

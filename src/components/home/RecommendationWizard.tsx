@@ -47,7 +47,35 @@ export default function RecommendationWizard() {
   const back = () => setStep((s) => Math.max(s - 1, 0) as Step);
 
   const generateRecommendations = () => {
-    let filtered = [...products];
+    const productTypeCategoryMap: Record<string, Product['category'][]> = {
+      Locker: ['industrial-lockers'],
+      Rack: ['storage-racks'],
+      Cabinet: ['filing-cabinets'],
+      Furniture: ['industrial-furniture', 'stainless-steel-products'],
+    };
+
+    const storageTypeCategoryMap: Record<string, Product['category'][]> = {
+      'Personal Storage': ['industrial-lockers'],
+      'Document Storage': ['filing-cabinets'],
+      'Bulk Storage': ['storage-racks'],
+      'Tool Storage': ['industrial-furniture'],
+      'Dining / Utility': ['stainless-steel-products'],
+    };
+
+    const capacityKeywordsMap: Record<string, string[]> = {
+      Compact: ['compact', 'small', '4', '6', '2'],
+      Medium: ['medium', '8', '12'],
+      'High Capacity': ['high capacity', '24', '32', '56', 'heavy'],
+      Custom: ['custom', 'customized'],
+    };
+
+    const selectedCategoryIds = answers.productType
+      ? productTypeCategoryMap[answers.productType] || []
+      : [];
+
+    let filtered = answers.productType
+      ? products.filter((p) => selectedCategoryIds.includes(p.category))
+      : [...products];
 
     if (answers.industry) {
       filtered = filtered.filter((p) =>
@@ -55,44 +83,95 @@ export default function RecommendationWizard() {
       );
     }
 
-    if (answers.productType) {
-      const typeMap: Record<string, string[]> = {
-        Locker: ['industrial-lockers'],
-        Rack: ['storage-racks'],
-        Cabinet: ['filing-cabinets'],
-        Furniture: ['industrial-furniture', 'stainless-steel-products'],
-      };
-      const catIds = typeMap[answers.productType] || [];
-      filtered = filtered.filter((p) => catIds.includes(p.category));
+    if (answers.storageType) {
+      const storageCategoryIds = storageTypeCategoryMap[answers.storageType] || [];
+      const storageMatchesProductType = storageCategoryIds.some((id) => selectedCategoryIds.includes(id));
+
+      if (!answers.productType || storageMatchesProductType) {
+        filtered = filtered.filter((p) => storageCategoryIds.includes(p.category));
+      }
     }
 
     if (answers.userCount) {
-      const count = parseInt(answers.userCount);
-      if (count >= 100) {
-        filtered = filtered.filter((p) => (p.doorCount ? p.doorCount >= 18 : true));
-      } else if (count >= 50) {
-        filtered = filtered.filter((p) => (p.doorCount ? p.doorCount >= 12 : true));
-      } else if (count >= 10) {
-        filtered = filtered.filter((p) => (p.doorCount ? p.doorCount >= 6 : true));
-      }
+      const count = parseInt(answers.userCount, 10);
+      filtered = filtered.filter((p) => {
+        if (p.doorCount == null) return true;
+        if (count >= 100) return p.doorCount >= 18;
+        if (count >= 50) return p.doorCount >= 12;
+        if (count >= 10) return p.doorCount >= 6;
+        return true;
+      });
     }
 
-    if (answers.storageType) {
-      const typeMap: Record<string, string[]> = {
-        'Personal Storage': ['industrial-lockers'],
-        'Document Storage': ['filing-cabinets'],
-        'Bulk Storage': ['storage-racks'],
-        'Tool Storage': ['industrial-furniture'],
-        'Dining / Utility': ['stainless-steel-products'],
-      };
-      const catIds = typeMap[answers.storageType] || [];
-      if (catIds.length > 0) {
-        filtered = filtered.filter((p) => catIds.includes(p.category));
+    const scoreProduct = (product: Product) => {
+      const text = [
+        product.name,
+        product.description,
+        product.material,
+        product.color ?? '',
+        product.finish ?? '',
+        ...product.features,
+        ...product.applications,
+        ...product.industries,
+        product.category,
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      let score = 0;
+
+      if (answers.productType && selectedCategoryIds.includes(product.category)) {
+        score += 100;
       }
+
+      if (answers.industry && product.industries.some((ind) => ind.toLowerCase() === answers.industry!.toLowerCase())) {
+        score += 20;
+      }
+
+      if (answers.storageType) {
+        const storageTerm = answers.storageType.toLowerCase();
+        if (text.includes(storageTerm)) score += 20;
+        const storageCategoryIds = storageTypeCategoryMap[answers.storageType] || [];
+        if (storageCategoryIds.includes(product.category)) score += 10;
+      }
+
+      if (answers.userCount) {
+        const count = parseInt(answers.userCount, 10);
+        if (product.doorCount != null) {
+          if (count >= 100 && product.doorCount >= 18) score += 15;
+          else if (count >= 50 && product.doorCount >= 12) score += 10;
+          else if (count >= 10 && product.doorCount >= 6) score += 5;
+        }
+      }
+
+      if (answers.capacity) {
+        const keywords = capacityKeywordsMap[answers.capacity] || [];
+        if (keywords.some((keyword) => text.includes(keyword))) score += 10;
+      }
+
+      if (answers.productType && text.includes(answers.productType.toLowerCase())) {
+        score += 15;
+      }
+
+      return score;
+    };
+
+    const scored = filtered
+      .map((product) => ({ product, score: scoreProduct(product) }))
+      .sort((a, b) => b.score - a.score)
+      .map((item) => item.product);
+
+    let result = scored;
+
+    if (result.length === 0 && answers.productType) {
+      result = products
+        .filter((p) => selectedCategoryIds.includes(p.category))
+        .map((product) => ({ product, score: scoreProduct(product) }))
+        .sort((a, b) => b.score - a.score)
+        .map((item) => item.product);
     }
 
-    if (filtered.length === 0) filtered = [...products];
-    setRecommendations(filtered.slice(0, 4));
+    setRecommendations(result.slice(0, 4));
     setStep(5);
   };
 

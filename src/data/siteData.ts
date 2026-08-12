@@ -153,7 +153,7 @@ export const manufacturingSteps: ManufacturingStep[] = [
   {
     title: 'Manufacturing Excellence',
     description:
-      'State-of-the-art facility with 30+ years of manufacturing expertise in industrial steel furniture.',
+      'State-of-the-art facility with 15+ years of manufacturing expertise in industrial steel furniture.',
     icon: 'Award',
   },
   {
@@ -196,7 +196,7 @@ export interface WhyChooseUs {
 
 export const whyChooseUs: WhyChooseUs[] = [
   {
-    title: '30+ Years Experience',
+    title: '15+ Years Experience',
     description: 'Three decades of manufacturing excellence serving industries across India.',
     icon: 'CalendarClock',
   },

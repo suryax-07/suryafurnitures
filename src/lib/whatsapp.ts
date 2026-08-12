@@ -4,7 +4,7 @@ import { getCategoryById } from '@/data/productData';
 export const COMPANY = {
   name: 'Surya Furnitures',
   tagline: 'Industrial Lockers, Storage Systems & Steel Furniture Manufacturer',
-  experience: '30+ Years',
+  experience: '15+ Years',
   phone: '+91 98407 58151',
   phoneRaw: '919840758151',
   email: 'suryafurnitures1@gmail.com',

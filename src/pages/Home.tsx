@@ -41,7 +41,7 @@ export default function Home() {
     <>
       <SEO
         title="Surya Furnitures | Industrial Lockers, Storage Systems & Steel Furniture Manufacturer"
-        description="30+ years of manufacturing excellence. Industrial lockers, filing cabinets, storage racks, stainless steel products and institutional furniture for industries, schools, colleges, hospitals and warehouses."
+        description="15+ years of manufacturing excellence. Industrial lockers, filing cabinets, storage racks, stainless steel products and institutional furniture for industries, schools, colleges, hospitals and warehouses."
         structuredData={structuredData}
       />
       <Hero />
