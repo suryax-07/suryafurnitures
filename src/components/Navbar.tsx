@@ -51,21 +51,20 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0" aria-label="Surya Furnitures Home">
-            <img
-              src="/furnlogo.jpeg"
-              alt="Surya Furnitures"
-              className="h-11 w-auto lg:h-14 object-contain rounded-md"
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = 'none';
-                (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden');
-              }}
-            />
-            <div className="hidden items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-lg bg-accent-500 text-white font-display font-bold text-lg lg:text-xl shadow-md">
-              SF
+            <div className="relative w-11 h-11 lg:w-14 lg:h-14 rounded-full overflow-hidden bg-navy-900 shadow-md">
+              <img
+                src="/furnlogo.jpeg"
+                alt="Surya Furnitures"
+                className="h-full w-full object-cover"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).style.display = 'none';
+                  (e.target as HTMLImageElement).parentElement?.nextElementSibling?.classList.remove('hidden');
+                }}
+              />
             </div>
             <div className="block">
-              <span className="block text-red-500 font-display font-bold text-base lg:text-lg leading-tight">
-                Surya Furnitures
+              <span className="block text-red-500 uppercase font-display font-bold text-base lg:text-lg leading-tight">
+                SURYA FURNITURES
               </span>
               <span className="block text-navy-200 text-[10px] lg:text-xs leading-tight">
                 Industrial Steel Furniture Manufacturer
