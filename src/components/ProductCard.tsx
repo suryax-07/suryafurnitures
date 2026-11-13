@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShoppingCart } from 'lucide-react';
 import type { Product } from '@/data/productData';
 import { getCategoryById } from '@/data/productData';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -45,6 +45,14 @@ export default function ProductCard({ product }: { product: Product }) {
           >
             Details
             <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+          <Link
+            to={`/quote?product=${product.slug}`}
+            className="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-accent-50 text-accent-700 text-xs font-semibold hover:bg-accent-100 transition-colors"
+            aria-label={`Add ${product.name} to quote builder`}
+            title="Add to quote builder"
+          >
+            <ShoppingCart className="w-3.5 h-3.5" />
           </Link>
           <a
             href={buildWhatsAppUrl(product)}

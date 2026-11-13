@@ -129,8 +129,8 @@ export default function Navbar() {
               <Phone className="w-4 h-4" />
               {COMPANY.phone}
             </a>
-            <Link to="/contact" className="hidden sm:inline-flex btn-primary text-xs px-4 py-2.5">
-              Request Quote
+            <Link to="/quote" className="hidden sm:inline-flex btn-primary text-xs px-4 py-2.5">
+              Build a Quote
             </Link>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -200,8 +200,8 @@ export default function Navbar() {
                 <Phone className="w-4 h-4" />
                 {COMPANY.phone}
               </a>
-              <Link to="/contact" className="btn-primary w-full text-sm">
-                Request Quote
+              <Link to="/quote" className="btn-primary w-full text-sm">
+                Build a Quote
               </Link>
             </div>
           </div>

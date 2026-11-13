@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Search, SlidersHorizontal, X, ShoppingCart } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import SEO from '@/components/SEO';
 import ProductCard from '@/components/ProductCard';
@@ -155,6 +155,10 @@ export default function Products() {
             <p className="text-sm text-gray-500">
               Showing <span className="font-semibold text-navy-700">{filtered.length}</span> product{filtered.length !== 1 ? 's' : ''}
             </p>
+            <Link to="/quote" className="inline-flex items-center gap-2 text-sm font-semibold text-accent-700 hover:text-accent-800">
+              <ShoppingCart className="w-4 h-4" />
+              Build a Quote
+            </Link>
           </div>
           {filtered.length > 0 ? (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">

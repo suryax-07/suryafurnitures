@@ -15,6 +15,7 @@ import {
   Tag,
   Factory,
   Clock,
+  ShoppingCart,
 } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import SEO from '@/components/SEO';
@@ -204,6 +205,10 @@ export default function ProductDetail() {
                   <MessageCircle className="w-4 h-4" fill="currentColor" stroke="none" />
                   Request Quote for This Product
                 </a>
+                <Link to={`/quote?product=${product.slug}`} className="btn-outline flex-1 sm:flex-none">
+                  <ShoppingCart className="w-4 h-4" />
+                  Add to Quote Builder
+                </Link>
                 <button onClick={() => downloadDatasheet(product)} className="btn-outline">
                   <Download className="w-4 h-4" />
                   Datasheet

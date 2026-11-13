@@ -12,6 +12,7 @@ import Industries from '@/pages/Industries';
 import Projects from '@/pages/Projects';
 import Catalogue from '@/pages/Catalogue';
 import Contact from '@/pages/Contact';
+import QuoteBuilder from '@/pages/QuoteBuilder';
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
               <Route path="/industries" element={<Industries />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/catalogue" element={<Catalogue />} />
+              <Route path="/quote" element={<QuoteBuilder />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<Home />} />
             </Routes>

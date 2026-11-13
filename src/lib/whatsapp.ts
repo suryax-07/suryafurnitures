@@ -48,6 +48,39 @@ export function buildWhatsAppUrl(product: Product): string {
   return `https://wa.me/${COMPANY.phoneRaw}?text=${buildWhatsAppMessage(product)}`;
 }
 
+export function buildQuoteWhatsAppUrl(
+  items: { product: Product; quantity: number }[],
+  requirements: string
+): string {
+  const lines = [
+    `Hello ${COMPANY.name},`,
+    '',
+    'I would like a quotation for these products:',
+    '',
+  ];
+
+  items.forEach(({ product, quantity }, index) => {
+    const category = getCategoryById(product.category);
+    lines.push(
+      `${index + 1}. ${product.name}`,
+      `   Quantity: ${quantity}`,
+      `   Category: ${category?.name ?? product.category}`,
+      `   Material: ${product.material}`,
+      `   Standard size: ${product.size}`
+    );
+    if (product.color) lines.push(`   Color: ${product.color}`);
+    if (product.finish) lines.push(`   Finish: ${product.finish}`);
+    lines.push('');
+  });
+
+  if (requirements.trim()) {
+    lines.push('Project requirements:', requirements.trim(), '');
+  }
+
+  lines.push('Please share suitable options, delivery timelines, and technical details.', '', 'Thank you.');
+  return `https://wa.me/${COMPANY.phoneRaw}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 export function buildGeneralWhatsAppUrl(): string {
   const msg = encodeURIComponent(
     `Hello Surya Furnitures,\n\nI would like to inquire about your industrial furniture and storage products.\n\nPlease contact me.\n\nThank You.`
