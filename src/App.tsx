@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
@@ -38,6 +39,7 @@ function App() {
           <Footer />
           <FloatingButtons />
         </div>
+        <Analytics />
       </BrowserRouter>
     </HelmetProvider>
   );
